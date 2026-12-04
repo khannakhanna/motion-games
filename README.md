@@ -2,11 +2,11 @@
 
 **Kinect-style party games that run in a browser.** Point a webcam at the room, put the picture on your TV, and play with your whole body. Up to 5 people at once, with no controllers or accounts. The video never leaves your device.
 
-**Play it:** https://game-cam.dev-eliud-trejo.workers.dev
+**Play it:** https://khannakhanna.github.io/motion-games/
 
 ![Game menu](docs/screenshots/02-menu.jpg)
 
-> The UI is in Spanish (the audience this was built for). The code, docs and commit history are in English.
+> English version of [eyrockscript/game-cam](https://github.com/eyrockscript/game-cam) (MIT).
 
 ## Games
 
@@ -80,13 +80,7 @@ Browsers only allow camera access over HTTPS (or on `localhost`), so the app has
 
 ## Deploying
 
-The production build is a fully static site. It is deployed to Cloudflare as static assets ([`wrangler.jsonc`](wrangler.jsonc)):
-
-```bash
-pnpm deploy     # build + wrangler deploy
-```
-
-Any static host with HTTPS also works (GitHub Pages, Netlify, …): upload `dist/`.
+Pushing to `main` runs the tests and build, then publishes to GitHub Pages ([workflow](.github/workflows/pages.yml)). The site is served from `/motion-games/` (`base` in `vite.config.ts`).
 
 ## Project structure
 
@@ -100,13 +94,13 @@ src/
 ├── pose/        # MoveNet wrapper, body colliders, multi-person tracker
 ├── render/      # design system (theme, icons), menu, screens, skeleton overlay
 ├── ui/          # DOM HUD, fullscreen helpers
-└── i18n/        # all user-facing text (es.json)
+└── i18n/        # all user-facing text (en.json)
 ```
 
 ### Adding a game
 
 1. Create `src/games/<id>.ts` that exports a `MiniGame<State>` (see [`src/core/types.ts`](src/core/types.ts) and [`keepUp.ts`](src/games/keepUp.ts) for a small example).
-2. Add `games.<id>.title` and `games.<id>.description` to [`src/i18n/es.json`](src/i18n/es.json).
+2. Add `games.<id>.title` and `games.<id>.description` to [`src/i18n/en.json`](src/i18n/en.json).
 3. Register it in [`src/games/registry.ts`](src/games/registry.ts) and map an icon in [`src/render/icons.ts`](src/render/icons.ts).
 
 ## Known limitations

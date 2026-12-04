@@ -81,7 +81,7 @@ export interface StepResult<S> {
  */
 export interface MiniGame<S> {
   readonly id: string
-  /** i18n keys (see src/i18n/es.json → games.<id>.title / .description). */
+  /** i18n keys (see src/i18n/en.json → games.<id>.title / .description). */
   readonly titleKey: string
   readonly descriptionKey: string
   /** Music for countdown and play; defaults to 'upbeat'. */

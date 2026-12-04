@@ -161,7 +161,7 @@ function exercise(id: ExerciseId, channels: readonly Channel[]): Exercise {
   return { id, nameKey: `workout.exercises.${id}.name`, instructionKey: `workout.exercises.${id}.instruction`, channels }
 }
 
-/** Catalog of supported exercises. Adding an exercise = adding an entry here (+ its es.json texts). */
+/** Catalog of supported exercises. Adding an exercise = adding an entry here (+ its en.json texts). */
 export const EXERCISES: Readonly<Record<ExerciseId, Exercise>> = {
   squats: exercise('squats', [{ classify: classifySquat, countOn: 'exit' }]),
   jumpingJacks: exercise('jumpingJacks', [{ classify: classifyJack, countOn: 'exit' }]),

@@ -14,6 +14,8 @@ try {
 }
 
 export default defineConfig({
+  // GitHub Pages serves the site from the repo's subfolder.
+  base: '/motion-games/',
   define: { __COMMIT_HASH__: JSON.stringify(commitHash) },
   plugins: [
     VitePWA({
@@ -23,8 +25,8 @@ export default defineConfig({
       manifest: {
         name: 'Game Cam',
         short_name: 'Game Cam',
-        lang: 'es',
-        description: 'Juegos de movimiento que se controlan con tu cuerpo frente a la cámara. Funciona sin conexión.',
+        lang: 'en',
+        description: 'Movement games you control with your body in front of the camera. Works offline.',
         display: 'fullscreen',
         display_override: ['fullscreen', 'standalone'],
         orientation: 'any',

@@ -1,4 +1,4 @@
-import es from './es.json'
+import en from './en.json'
 
 type Dict = { [key: string]: string | Dict }
 
@@ -13,7 +13,7 @@ function lookup(dict: Dict, path: string): string {
 export function t(key: string, params: Record<string, string | number> = {}): string {
   return Object.entries(params).reduce(
     (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-    lookup(es as Dict, key),
+    lookup(en as Dict, key),
   )
 }
 
