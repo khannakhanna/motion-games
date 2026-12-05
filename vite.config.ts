@@ -23,8 +23,8 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Game Cam',
-        short_name: 'Game Cam',
+        name: 'Wave',
+        short_name: 'Wave',
         lang: 'en',
         description: 'Movement games you control with your body in front of the camera. Works offline.',
         display: 'fullscreen',

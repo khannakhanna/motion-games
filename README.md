@@ -1,4 +1,4 @@
-# Game Cam
+# Wave
 
 **Kinect-style party games that run in a browser.** Point a webcam at the room, put the picture on your TV, and play with your whole body. Up to 5 people at once, with no controllers or accounts. The video never leaves your device.
 
