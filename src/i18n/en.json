@@ -46,6 +46,10 @@
     "workout": {
       "title": "Workout",
       "description": "Guided exercise: count your reps"
+    },
+    "maths": {
+      "title": "Maths",
+      "description": "Carry the right answer to the box"
     }
   },
   "workout": {
@@ -112,7 +116,8 @@
   },
   "results": {
     "score": "Score",
-    "best": "Best {score}"
+    "best": "Best {score}",
+    "outOf": "{score} out of {total}"
   },
   "maths": {
     "places": {
@@ -212,6 +217,41 @@
       "romanLarge": "I 1, V 5, X 10, L 50, C 100, D 500, M 1000. A smaller letter in front means take it away.",
       "multiplyLong": "Multiply the ones, then the tens, then the hundreds.",
       "multiplyTeens": "Split one number into tens and ones, then add the two answers."
+    },
+    "levels": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "topics": {
+      "number": "Number",
+      "addSubtract": "Add and subtract",
+      "multiplyDivide": "Multiply and divide",
+      "fractions": "Fractions",
+      "measures": "Measures",
+      "mixed": "Mixed"
+    },
+    "ui": {
+      "pickLevel": "Pick a level",
+      "pickTopic": "Pick a topic",
+      "holdChoice": "Hold your hand over a choice",
+      "pickUp": "Hold your hand over an answer to pick it up",
+      "keepStill": "Keep still...",
+      "carry": "Carry it to the box",
+      "keepToAnswer": "Keep still to answer",
+      "wellDone": "Well done!",
+      "tryAgain": "Try again",
+      "nextSoon": "Next question soon",
+      "answerIs": "The answer is {answer}",
+      "dropHere": "Drop here",
+      "question": "Question {n} of {total}",
+      "score": "Score {score}"
+    },
+    "results": {
+      "brilliant": "Brilliant work!",
+      "great": "Great job!",
+      "good": "Good effort!",
+      "keepGoing": "Well done for finishing. Have another go!"
     }
   }
 }

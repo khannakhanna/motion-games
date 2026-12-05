@@ -4,7 +4,7 @@
  */
 import { COLORS } from './theme'
 
-export type IconId = 'ball' | 'bubbles' | 'blade' | 'rock' | 'workout' | 'home' | 'replay' | 'snowflake' | 'pose'
+export type IconId = 'ball' | 'bubbles' | 'blade' | 'rock' | 'workout' | 'home' | 'replay' | 'snowflake' | 'pose' | 'sums'
 
 type IconPainter = (ctx: CanvasRenderingContext2D, s: number, color: string) => void
 
@@ -79,6 +79,19 @@ const PAINTERS: Readonly<Record<IconId, IconPainter>> = {
       ctx.roundRect(side * s * 0.42 - s * 0.04, -s * 0.13, s * 0.08, s * 0.26, s * 0.03)
       ctx.fill()
     }
+  },
+  sums: (ctx, s) => {
+    ctx.beginPath()
+    // A plus sign and a times sign.
+    ctx.moveTo(-s * 0.4, -s * 0.16)
+    ctx.lineTo(-s * 0.06, -s * 0.16)
+    ctx.moveTo(-s * 0.23, -s * 0.33)
+    ctx.lineTo(-s * 0.23, s * 0.01)
+    ctx.moveTo(s * 0.08, s * 0.06)
+    ctx.lineTo(s * 0.34, s * 0.32)
+    ctx.moveTo(s * 0.34, s * 0.06)
+    ctx.lineTo(s * 0.08, s * 0.32)
+    ctx.stroke()
   },
   home: (ctx, s) => {
     ctx.beginPath()
@@ -165,6 +178,7 @@ export function iconForGame(gameId: string): IconId {
     workout: 'workout',
     statues: 'snowflake',
     copyPose: 'pose',
+    maths: 'sums',
   }
   return byGame[gameId] ?? 'ball'
 }

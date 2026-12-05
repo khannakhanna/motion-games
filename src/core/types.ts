@@ -65,6 +65,15 @@ export interface GameStatus {
   readonly secondsLeft?: number
   /** Lets a game silence the music mid-round (e.g. Statues); absent = 'on'. */
   readonly music?: 'on' | 'off'
+  /** For games that draw their own score, so the HUD would cover them. */
+  readonly hideHud?: boolean
+}
+
+/** Extra detail for the results screen. */
+export interface ResultSummary {
+  readonly outOf: number
+  /** i18n key of an encouraging message. */
+  readonly messageKey: string
 }
 
 export interface StepResult<S> {
@@ -90,6 +99,9 @@ export interface MiniGame<S> {
   step(state: S, input: FrameInput, world: World, random: () => number): StepResult<S>
   render(ctx: CanvasRenderingContext2D, state: S, world: World): void
   status(state: S): GameStatus
+  /** Where the best score is kept; absent = the game's id. */
+  bestKey?(state: S): string
+  summary?(state: S): ResultSummary
 }
 
 /** Methods above are bivariant, so any MiniGame<S> fits here. */

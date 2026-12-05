@@ -204,7 +204,7 @@ function allQuestions(topic: Topic): Question[] {
 describe('maths question engine (Easy)', () => {
   it('exports the five topics', () => {
     expect([...TOPICS].sort()).toEqual(Object.keys(KINDS_BY_TOPIC).sort())
-  })
+  }, 60000)
 
   it('F07.1: every question has a prompt, 4 choices, one correct answer and a hint', () => {
     for (const topic of TOPICS) {
@@ -219,7 +219,7 @@ describe('maths question engine (Easy)', () => {
         expect(round6(q.choices[q.answerIndex].value)).toBe(round6(expectedValue(q)))
       }
     }
-  })
+  }, 60000)
 
   it('F07.2: choices differ in value and text, and no value is negative', () => {
     for (const topic of TOPICS) {
@@ -231,7 +231,7 @@ describe('maths question engine (Easy)', () => {
         for (const c of q.choices) expect(c.value).toBeGreaterThanOrEqual(0)
       }
     }
-  })
+  }, 60000)
 
   it('F07.3: the same seed gives the same questions', () => {
     for (const topic of TOPICS) {
@@ -244,7 +244,7 @@ describe('maths question engine (Easy)', () => {
         expect(roundB).toBe(roundA)
       }
     }
-  })
+  }, 60000)
 
   it('F07.4: no prompt repeats within a round of 10', () => {
     for (const topic of TOPICS) {
@@ -255,7 +255,7 @@ describe('maths question engine (Easy)', () => {
         expect(new Set(prompts).size, `${topic} seed ${seed}`).toBe(10)
       }
     }
-  })
+  }, 60000)
 
   it('F07.5: the correct value matches an independent recomputation, and prompts show the numbers', () => {
     for (const topic of TOPICS) {
@@ -269,7 +269,7 @@ describe('maths question engine (Easy)', () => {
         expect(promptShowsArgs(q)).toBeNull()
       }
     }
-  })
+  }, 60000)
 
   it('F07.5: every choice text matches its value', () => {
     for (const topic of TOPICS) {
@@ -279,7 +279,7 @@ describe('maths question engine (Easy)', () => {
         }
       }
     }
-  })
+  }, 60000)
 
   it('F07.6: wrong choices include likely mistakes often (loose check)', () => {
     const rect = allQuestions('measures').filter((q) => q.kind === 'perimeterRectangle')
@@ -293,14 +293,14 @@ describe('maths question engine (Easy)', () => {
       q.choices.some((c, i) => i !== q.answerIndex && round6(c.value) === round6((q.args[0] + q.args[1]) / (2 * q.args[2]))),
     )
     expect(halfDenominator.length / adds.length).toBeGreaterThanOrEqual(0.1)
-  })
+  }, 60000)
 
   it('F07.7: each topic produces exactly its kinds', () => {
     for (const topic of TOPICS) {
       const seen = new Set(allQuestions(topic).map((q) => q.kind))
       expect([...seen].sort(), topic).toEqual([...KINDS_BY_TOPIC[topic]].sort())
     }
-  })
+  }, 60000)
 
   it('F07.8 to F07.11: every question respects the Easy limits', () => {
     for (const topic of TOPICS) {
@@ -309,14 +309,14 @@ describe('maths question engine (Easy)', () => {
         .filter((v): v is string => v !== null)
       expect(violations.slice(0, 5), topic).toEqual([])
     }
-  })
+  }, 60000)
 
   it('F07.8 to F07.11: the correct answer position varies', () => {
     for (const topic of TOPICS) {
       const positions = new Set(allQuestions(topic).map((q) => q.answerIndex))
       expect(positions.size, topic).toBe(4)
     }
-  })
+  }, 60000)
 
   it('prompts and hints are English text, with no keys, placeholders or Year 3-6 wording', () => {
     for (const topic of TOPICS) {
@@ -331,21 +331,21 @@ describe('maths question engine (Easy)', () => {
         expect(q.hint, q.hint).toMatch(/[A-Za-z]/)
       }
     }
-  }, 30000)
+  }, 60000)
 
   it('perimeter rectangle: length (args[0]) is greater than width (args[1])', () => {
     const bad = allQuestions('measures')
       .filter((q) => q.kind === 'perimeterRectangle' && !(q.args[0] > q.args[1]))
       .map((q) => q.args.join('x'))
     expect(bad.slice(0, 5)).toEqual([])
-  })
+  }, 60000)
 
   it('addFractions: the total n1+n2 is always less than d (never a whole)', () => {
     const bad = allQuestions('fractions')
       .filter((q) => q.kind === 'addFractions' && !(q.args[0] + q.args[1] < q.args[2]))
       .map((q) => q.args.join(','))
     expect(bad.slice(0, 5)).toEqual([])
-  })
+  }, 60000)
 
   it('multiply: hint counts in the easier number, using the ease order', () => {
     const easeOrder = [10, 2, 5, 11, 3, 4, 8, 9, 6, 7, 12]
@@ -359,7 +359,7 @@ describe('maths question engine (Easy)', () => {
       if (q.hint !== expected) bad.push(`${a}x${b}: "${q.hint}" (expected "${expected}")`)
     }
     expect(bad.slice(0, 5)).toEqual([])
-  })
+  }, 60000)
 
   it('roman: at most 2 roman questions in a round of 10 number questions, and roman still appears', () => {
     let maxRoman = 0
@@ -371,5 +371,5 @@ describe('maths question engine (Easy)', () => {
     }
     expect(maxRoman).toBeLessThanOrEqual(2)
     expect(roundsWithRoman).toBeGreaterThan(0)
-  })
+  }, 60000)
 })

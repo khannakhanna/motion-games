@@ -92,7 +92,7 @@ export function renderGoBanner(ctx: CanvasRenderingContext2D, world: World, ageM
 
 function drawScorePanel(ctx: CanvasRenderingContext2D, session: Session, games: readonly AnyMiniGame[], world: World, ageMs: number): void {
   if (session.screen.kind !== 'gameOver') return
-  const { score, newBest, gameIndex } = session.screen
+  const { score, newBest, gameIndex, bestKey, summary } = session.screen
   const u = unit(world)
   const w = Math.min(world.width * 0.9, u * 0.95)
   const h = u * 0.46
@@ -102,8 +102,15 @@ function drawScorePanel(ctx: CanvasRenderingContext2D, session: Session, games: 
     drawTile(ctx, panel, { radius: u * 0.05, lift: 1 })
     drawText(ctx, t('results.score').toUpperCase(), cx, panel.y + h * 0.17, { size: u * TYPE.caption * 1.2, weight: 700, color: COLORS.muted, align: 'center' })
     const shown = Math.round(score * easeOutCubic((ageMs - 250) / 900))
-    drawText(ctx, String(shown), cx, panel.y + h * 0.56, { size: u * TYPE.hero * 1.3, align: 'center', baseline: 'middle' })
-    const best = session.bests[games[gameIndex].id] ?? 0
+    const big = summary ? t('results.outOf', { score: shown, total: summary.outOf }) : String(shown)
+    const bigSize = fitTextSize(ctx, big, u * TYPE.hero * (summary ? 0.8 : 1.3), w * 0.86)
+    drawText(ctx, big, cx, panel.y + h * (summary ? 0.45 : 0.56), { size: bigSize, align: 'center', baseline: 'middle' })
+    if (summary) {
+      const message = t(summary.messageKey)
+      const size = fitTextSize(ctx, message, u * TYPE.body * 1.3, w * 0.9)
+      drawText(ctx, message, cx, panel.y + h * 0.67, { size, color: COLORS.accent, align: 'center', baseline: 'middle' })
+    }
+    const best = session.bests[bestKey ?? games[gameIndex].id] ?? 0
     const label = newBest ? t('messages.newBest') : t('results.best', { score: best })
     const pillStyle = newBest
       ? { size: u * TYPE.body, fill: COLORS.accent, color: COLORS.onAccent, align: 'center' as const }

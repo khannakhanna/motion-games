@@ -70,9 +70,11 @@ export function createHud(): Hud {
       const { screen } = session
       const playing = screen.kind === 'playing'
       hud.classList.toggle('in-game', playing)
+      hud.style.visibility = ''
       if (!playing) return
       const game = games[screen.gameIndex]
       const status = game.status(screen.state)
+      if (status.hideHud) hud.style.visibility = 'hidden'
       setText(score, String(status.score))
       setText(best, String(session.bests[game.id] ?? 0))
       lives.parentElement!.hidden = status.lives === undefined

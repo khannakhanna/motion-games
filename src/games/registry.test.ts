@@ -7,6 +7,6 @@ describe('GAMES registry', () => {
   })
 
   it('lists the visible games in menu order', () => {
-    expect(GAMES.map((game) => game.id)).toEqual(['keepUp', 'bubbles', 'dodge', 'statues', 'copyPose', 'workout'])
+    expect(GAMES.map((game) => game.id)).toEqual(['keepUp', 'bubbles', 'dodge', 'statues', 'copyPose', 'workout', 'maths'])
   })
 })

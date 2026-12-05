@@ -1,4 +1,4 @@
-import type { AnyMiniGame, FrameInput } from '../core/types'
+import type { AnyMiniGame, FrameInput, ResultSummary } from '../core/types'
 import type { World } from '../game/physics'
 import {
   type Hover,
@@ -34,6 +34,9 @@ export type Screen =
       readonly gameIndex: number
       readonly score: number
       readonly newBest: boolean
+      /** Set only by games that keep their best elsewhere than under their id. */
+      readonly bestKey?: string
+      readonly summary?: ResultSummary
       readonly hover: Hover | null
       readonly focus: number
     }
@@ -143,9 +146,20 @@ function stepPlaying(
     return { session: { ...session, screen }, events: result.events }
   }
   const score = game.status(result.state).score
-  const previousBest = session.bests[game.id] ?? 0
-  const bests = { ...session.bests, [game.id]: Math.max(previousBest, score) }
-  const screen: Screen = { kind: 'gameOver', gameIndex, score, newBest: score > previousBest, hover: null, focus: 0 }
+  const bestKey = game.bestKey?.(result.state)
+  const key = bestKey ?? game.id
+  const previousBest = session.bests[key] ?? 0
+  const bests = { ...session.bests, [key]: Math.max(previousBest, score) }
+  const screen: Screen = {
+    kind: 'gameOver',
+    gameIndex,
+    score,
+    newBest: score > previousBest,
+    bestKey,
+    summary: game.summary?.(result.state),
+    hover: null,
+    focus: 0,
+  }
   return { session: { screen, bests }, events: [...result.events, 'gameOver'] }
 }
 
