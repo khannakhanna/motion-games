@@ -113,5 +113,46 @@
   "results": {
     "score": "Score",
     "best": "Best {score}"
+  },
+  "maths": {
+    "places": {
+      "1": "in the ones place",
+      "10": "in the tens place",
+      "100": "in the hundreds place"
+    },
+    "prompts": {
+      "placeValue": "In {n}, what is the value of the digit {digit}?",
+      "round10": "Round {n} to the nearest 10",
+      "round100": "Round {n} to the nearest 100",
+      "roman": "What number is the Roman numeral {numeral}?",
+      "add": "What is {a} + {b}?",
+      "subtract": "What is {a} − {b}?",
+      "multiply": "What is {a} × {b}?",
+      "divide": "What is {a} ÷ {b}?",
+      "addFractions": "What is {a} + {b}?",
+      "subtractFractions": "What is {a} − {b}?",
+      "equivalent": "Which fraction is equal to {a}?",
+      "tenths": "Write {a} as a decimal",
+      "perimeterRectangle": "A rectangle is {a} cm long and {b} cm wide. What is its perimeter in cm?",
+      "perimeterSquare": "Each side of a square is {a} cm. What is its perimeter in cm?",
+      "perimeterTriangle": "A triangle has sides of {a} cm, {b} cm and {c} cm. What is its perimeter in cm?"
+    },
+    "hints": {
+      "placeValue": "Is the digit in the ones, tens or hundreds place?",
+      "round10": "Look at the ones digit. 5 or more rounds up.",
+      "round100": "Look at the tens digit. 5 or more rounds up.",
+      "roman": "I is 1, V is 5, X is 10. A smaller letter in front means take it away.",
+      "add": "Add the ones first. Remember to carry.",
+      "subtract": "Start with the ones. Exchange if the top digit is smaller.",
+      "multiply": "Count up in {a}s, {b} times.",
+      "divide": "How many {b}s make {a}?",
+      "addFractions": "The bottom number stays the same. Add the top numbers.",
+      "subtractFractions": "The bottom number stays the same. Take away the top numbers.",
+      "equivalent": "Multiply the top and bottom by the same number.",
+      "tenths": "The first digit after the point shows tenths.",
+      "perimeterRectangle": "Perimeter is the distance all the way round. Add all four sides.",
+      "perimeterSquare": "A square has four equal sides.",
+      "perimeterTriangle": "Add all three sides."
+    }
   }
 }
