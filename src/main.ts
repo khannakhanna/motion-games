@@ -22,6 +22,7 @@ import { drawLetterbox, drawMirroredVideo } from './render/renderer'
 import { renderPlayers, renderSession } from './render/sessionRenderer'
 import { isFullscreen, isStandalone, onFullscreenChange, toggleFullscreen } from './ui/fullscreen'
 import { createHud } from './ui/hud'
+import { keepScreenAwake } from './ui/wakeLock'
 
 const BESTS_KEY = 'game-cam.bests'
 const MAX_DT = 1 / 20
@@ -281,6 +282,8 @@ async function boot(): Promise<void> {
     hud.showMessage(t('messages.cameraError', { error: errorText(error) }))
     return
   }
+  // Not awaited: a slow or refused request must not delay loading the model.
+  void keepScreenAwake()
   hud.showMessage(t('messages.loading'))
   let tracker: PoseTracker
   try {
