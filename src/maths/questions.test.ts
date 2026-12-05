@@ -24,7 +24,7 @@ const KINDS_BY_TOPIC: Record<Topic, QuestionKind[]> = {
   measures: ['perimeterRectangle', 'perimeterSquare', 'perimeterTriangle'],
 }
 
-const ARG_COUNT: Record<QuestionKind, number> = {
+const ARG_COUNT: Partial<Record<QuestionKind, number>> = {
   placeValue: 2,
   round10: 1,
   round100: 1,
@@ -118,6 +118,8 @@ function expectedValue(q: Question): number {
       return 4 * a0
     case 'perimeterTriangle':
       return a0 + a1 + a2
+    default:
+      return Number.NaN
   }
 }
 
@@ -176,6 +178,8 @@ function limitViolation(q: Question): string | null {
     case 'perimeterTriangle':
       if (![x, y, z].every((v) => inRange(v, 1, Number.MAX_SAFE_INTEGER))) return `triangle sides ${x},${y},${z}`
       return x + y > z && x + z > y && y + z > x ? null : `triangle inequality ${x},${y},${z}`
+    default:
+      return `unknown Easy kind ${q.kind}`
   }
 }
 
