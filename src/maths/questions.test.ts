@@ -157,7 +157,7 @@ function limitViolation(q: Question): string | null {
       if (!inRange(y, 2, 12)) return `divide divisor ${y}`
       return inRange(x / y, 2, 12) ? null : `divide quotient ${x}/${y}`
     case 'addFractions':
-      if (!(x >= 1 && y >= 1 && inRange(z, 3, 10) && x + y <= z)) return `addFractions ${x},${y},${z}`
+      if (!(x >= 1 && y >= 1 && inRange(z, 3, 10) && x + y < z)) return `addFractions ${x},${y},${z}`
       return null
     case 'subtractFractions':
       if (!(inRange(z, 3, 10) && z >= x && x > y && y >= 1)) return `subtractFractions ${x},${y},${z}`
@@ -168,7 +168,7 @@ function limitViolation(q: Question): string | null {
     case 'tenths':
       return inRange(x, 1, 9) ? null : `tenths n=${x}`
     case 'perimeterRectangle':
-      return inRange(x, 1, Number.MAX_SAFE_INTEGER) && inRange(y, 1, Number.MAX_SAFE_INTEGER) && x !== y
+      return inRange(x, 1, Number.MAX_SAFE_INTEGER) && inRange(y, 1, Number.MAX_SAFE_INTEGER) && x > y
         ? null
         : `rectangle ${x}x${y}`
     case 'perimeterSquare':
@@ -328,4 +328,44 @@ describe('maths question engine (Easy)', () => {
       }
     }
   }, 30000)
+
+  it('perimeter rectangle: length (args[0]) is greater than width (args[1])', () => {
+    const bad = allQuestions('measures')
+      .filter((q) => q.kind === 'perimeterRectangle' && !(q.args[0] > q.args[1]))
+      .map((q) => q.args.join('x'))
+    expect(bad.slice(0, 5)).toEqual([])
+  })
+
+  it('addFractions: the total n1+n2 is always less than d (never a whole)', () => {
+    const bad = allQuestions('fractions')
+      .filter((q) => q.kind === 'addFractions' && !(q.args[0] + q.args[1] < q.args[2]))
+      .map((q) => q.args.join(','))
+    expect(bad.slice(0, 5)).toEqual([])
+  })
+
+  it('multiply: hint counts in the easier number, using the ease order', () => {
+    const easeOrder = [10, 2, 5, 11, 3, 4, 8, 9, 6, 7, 12]
+    const rank = (n: number) => easeOrder.indexOf(n)
+    const bad: string[] = []
+    for (const q of allQuestions('multiplyDivide')) {
+      if (q.kind !== 'multiply') continue
+      const [a, b] = q.args
+      const [x, y] = rank(a) <= rank(b) ? [a, b] : [b, a]
+      const expected = `Count up in ${x}s, ${y} times.`
+      if (q.hint !== expected) bad.push(`${a}x${b}: "${q.hint}" (expected "${expected}")`)
+    }
+    expect(bad.slice(0, 5)).toEqual([])
+  })
+
+  it('roman: at most 2 roman questions in a round of 10 number questions, and roman still appears', () => {
+    let maxRoman = 0
+    let roundsWithRoman = 0
+    for (let seed = 1; seed <= 500; seed++) {
+      const count = generateRound(LEVEL, 'number', 10, mulberry32(seed)).filter((q) => q.kind === 'roman').length
+      maxRoman = Math.max(maxRoman, count)
+      if (count > 0) roundsWithRoman++
+    }
+    expect(maxRoman).toBeLessThanOrEqual(2)
+    expect(roundsWithRoman).toBeGreaterThan(0)
+  })
 })

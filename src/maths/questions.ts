@@ -48,6 +48,8 @@ type Random = () => number
 interface Draft {
   readonly args: readonly number[]
   readonly params: Record<string, string | number>
+  /** Only when the hint's numbers differ from the prompt's. */
+  readonly hintParams?: Record<string, string | number>
   readonly answer: Choice
   /** Likely mistakes, most telling first. */
   readonly mistakes: readonly Choice[]
@@ -58,6 +60,9 @@ interface Draft {
 const CHOICE_COUNT = 4
 const CORE_TABLES = [2, 3, 4, 5, 8, 10]
 const CORE_TABLE_CHANCE = 0.7
+/** Tables from easiest to hardest to count up in. */
+const EASE_ORDER = [10, 2, 5, 11, 3, 4, 8, 9, 6, 7, 12]
+const MAX_ROMAN_PER_ROUND = 2
 
 const int = (random: Random, min: number, max: number): number => min + Math.floor(random() * (max - min + 1))
 const pick = <T>(random: Random, items: readonly T[]): T => items[Math.floor(random() * items.length)]
@@ -149,7 +154,11 @@ const BUILDERS: Record<QuestionKind, (random: Random) => Draft> = {
   },
   multiply: (random) => {
     const [a, b] = [table(random), int(random, 2, 12)]
-    return numeric([a, b], { a, b }, a * b, [a * (b + 1), a * (b - 1), a + b], a)
+    const [step, times] = EASE_ORDER.indexOf(a) <= EASE_ORDER.indexOf(b) ? [a, b] : [b, a]
+    return {
+      ...numeric([a, b], { a, b }, a * b, [a * (b + 1), a * (b - 1), a + b], a),
+      hintParams: { a: step, b: times },
+    }
   },
   divide: (random) => {
     const [divisor, quotient] = [table(random), int(random, 2, 12)]
@@ -158,8 +167,9 @@ const BUILDERS: Record<QuestionKind, (random: Random) => Draft> = {
   },
   addFractions: (random) => {
     const d = int(random, 3, 10)
-    const n1 = int(random, 1, d - 1)
-    const n2 = int(random, 1, d - n1)
+    // Totals stay below a whole, so the answer is never written like 4/4.
+    const n1 = int(random, 1, d - 2)
+    const n2 = int(random, 1, d - 1 - n1)
     const sum = n1 + n2
     return {
       args: [n1, n2, d],
@@ -208,7 +218,8 @@ const BUILDERS: Record<QuestionKind, (random: Random) => Draft> = {
   perimeterRectangle: (random) => {
     const [w, h] = draw(
       () => [int(random, 2, 12), int(random, 2, 12)],
-      ([x, y]) => x !== y,
+      // Length first, and always the longer side.
+      ([x, y]) => x > y,
     )
     return numeric([w, h], { a: w, b: h }, 2 * (w + h), [w * h, w + h, 2 * w + h], 2)
   },
@@ -270,18 +281,20 @@ export function generateQuestion(level: Level, topic: Topic, random: Random): Qu
     prompt: t(`maths.prompts.${kind}`, draft.params),
     choices,
     answerIndex,
-    hint: t(`maths.hints.${kind}`, draft.params),
+    hint: t(`maths.hints.${kind}`, draft.hintParams ?? draft.params),
   }
 }
 
-/** `count` questions with no prompt repeated. */
+/** `count` questions with no prompt repeated and only a few Roman numeral ones. */
 export function generateRound(level: Level, topic: Topic, count: number, random: Random): Question[] {
   const prompts = new Set<string>()
+  let romans = 0
   return Array.from({ length: count }, () => {
     const question = draw(
       () => generateQuestion(level, topic, random),
-      (q) => !prompts.has(q.prompt),
+      (q) => !prompts.has(q.prompt) && (q.kind !== 'roman' || romans < MAX_ROMAN_PER_ROUND),
     )
+    if (question.kind === 'roman') romans += 1
     prompts.add(question.prompt)
     return question
   })
